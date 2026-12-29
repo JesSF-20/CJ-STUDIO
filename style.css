@@ -2725,7 +2725,7 @@ ol {
 .nav {
   position: fixed;
   inset: 0 0 0 auto;
-  width: min(320px, 86vw);
+  width: min(290px, 78vw);
   height: 100vh;
   height: 100dvh;
 
@@ -2733,12 +2733,16 @@ ol {
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 
-  padding: 90px 24px 30px;
+  padding: 80px 22px 30px;
 
-  background: #0a0a0c;
+  background: rgba(10, 10, 12, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
   border-left: 1px solid var(--line2);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45);
 
   transform: translateX(105%);
   transition: transform 0.4s var(--ease);
@@ -2749,7 +2753,6 @@ ol {
 .nav.open {
   transform: translateX(0);
 }
-
   .nav a:not(.btn) {
     font-size: 18px;
     padding: 14px 16px;
