@@ -2724,10 +2724,15 @@ ol {
 
 .nav {
   position: fixed;
-  inset: 0 0 0 auto;
-  width: min(290px, 78vw);
-  height: 100vh;
-  height: 100dvh;
+ top: 0;
+right: 0;
+bottom: 0;
+width: min(290px, 82vw);
+height: auto;
+max-height: 100dvh;
+box-sizing: border-box;
+overflow-y: auto;
+overscroll-behavior: contain;
 
   display: flex;
   flex-direction: column;
