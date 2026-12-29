@@ -2767,31 +2767,34 @@ ol {
   text-align: center;
 }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 12px;
+  align-items: center;
+}
 
 .hero-art {
-  order: -1;
-  width: min(58vw, 240px);
+  order: 0;
+  width: 100%;
+  max-width: 260px;
   aspect-ratio: 1;
   margin: 0 auto;
 }
 
 .hero-logo {
+  display: block;
   width: 100%;
-  max-width: 240px;
   height: auto;
+  max-width: 100%;
   object-fit: contain;
   animation: none;
 }
 
 .hero-bg {
-  background-size: auto 78%;
-  background-position: center 20%;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
-  background-color: #080808;
 }
 
   .lead {
@@ -3778,5 +3781,57 @@ ol {
 
   .hero-actions .btn {
     width: 100%;
+  }
+}
+
+/* Ajustes de proporción para móvil */
+@media (max-width: 860px) {
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.45rem, 5vw, 2.2rem);
+    line-height: 1.08;
+  }
+
+  .hero .lead {
+    font-size: clamp(0.68rem, 2.3vw, 0.9rem);
+    line-height: 1.45;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hero-actions .btn {
+    width: auto;
+    padding: 10px 12px;
+    font-size: 0.7rem;
+  }
+
+  .hero-chips {
+    gap: 6px;
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-grid {
+    gap: 5px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.25rem, 5.2vw, 1.65rem);
+  }
+
+  .hero .lead {
+    font-size: 0.65rem;
+  }
+
+  .hero-actions .btn {
+    padding: 8px 9px;
+    font-size: 0.62rem;
   }
 }
