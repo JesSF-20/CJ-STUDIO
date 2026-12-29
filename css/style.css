@@ -3641,7 +3641,7 @@ ol {
       rgba(8, 8, 8, 0.7) 50%,
       rgba(8, 8, 8, 0.92)
     ),
-    url("../img/cortes/paquetes.jpg") center / cover no-repeat;
+    url("../img/cortes/paquetes.webp") center / cover no-repeat;
 }
 .paquetes-hero-grid > * {
   position: relative;

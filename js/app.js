@@ -55,7 +55,7 @@ const PACKS = [
     name: "Algo Clean",
     price: 150,
     min: 60,
-    imagen: "greca.jpg",
+    imagen: "greca.webp",
     cat: ["corte"],
     items: ["Corte de cabello", "Perfilado de ceja", "Bebida a escoger"],
   },
@@ -66,7 +66,7 @@ const PACKS = [
     price: 250,
     min: 90,
     featured: true,
-    imagen: "fade.jpg",
+    imagen: "fade.webp",
     cat: ["barba"],
     items: [
       "Corte de cabello",
@@ -81,7 +81,7 @@ const PACKS = [
     name: "Algo Clean de Clean",
     price: 350,
     min: 120,
-    imagen: "Pigmentación.jpg",
+    imagen: "Pigmentación.webp",
     cat: ["barba", "todo"],
     items: [
       "Corte de cabello",
@@ -97,7 +97,7 @@ const PACKS = [
     name: "Algo Bien Clean de Clean",
     price: 400,
     min: null,
-    imagen: "clasico.jpg",
+    imagen: "clasico.webp",
     cat: ["barba", "todo"],
     items: [
       "Corte de cabello",
@@ -461,18 +461,18 @@ if (CONFIG.mapEmbed)
 const st = { step: 1, seg: "packs", item: null, date: null, time: null };
 
 const CORTES = [
-  { nombre: "Fade", precio: 150, imagen: "fade.jpg" },
-  { nombre: "Mid Fade", precio: 150, imagen: "mid fade.jpg" },
-  { nombre: "Taper Fade", precio: 150, imagen: "taper fade.jpg" },
-  { nombre: "Mohawk Fade", precio: 200, imagen: "mohawk fade.jpg" },
-  { nombre: "Low Fade", precio: 150, imagen: "low fade.jpg" },
-  { nombre: "Drop High Fade", precio: 200, imagen: "drop hight fade.jpg" },
-  { nombre: "Clásico", precio: 100, imagen: "clasico.jpg" },
-  { nombre: "Freestyle", precio: 200, imagen: "freestyle.jpg" },
-  { nombre: "Buzz Cup", precio: 200, imagen: "buzz cup.jpg" },
-  { nombre: "Fade Comprimido", precio: 200, imagen: "fade comprimido.jpg" },
-  { nombre: "French", precio: 150, imagen: "french.jpg" },
-  { nombre: "French Crop", precio: 100, imagen: "french crop.jpg" },
+  { nombre: "Fade", precio: 150, imagen: "fade.webp" },
+  { nombre: "Mid Fade", precio: 150, imagen: "mid fade.webp" },
+  { nombre: "Taper Fade", precio: 150, imagen: "taper fade.webp" },
+  { nombre: "Mohawk Fade", precio: 200, imagen: "mohawk fade.webp" },
+  { nombre: "Low Fade", precio: 150, imagen: "low fade.webp" },
+  { nombre: "Drop High Fade", precio: 200, imagen: "drop hight fade.webp" },
+  { nombre: "Clásico", precio: 100, imagen: "clasico.webp" },
+  { nombre: "Freestyle", precio: 200, imagen: "freestyle.webp" },
+  { nombre: "Buzz Cup", precio: 200, imagen: "buzz cup.webp" },
+  { nombre: "Fade Comprimido", precio: 200, imagen: "fade comprimido.webp" },
+  { nombre: "French", precio: 150, imagen: "french.webp" },
+  { nombre: "French Crop", precio: 100, imagen: "french crop.webp" },
 ];
 
 const allItems = () => [
