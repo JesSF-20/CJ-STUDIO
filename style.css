@@ -3843,3 +3843,38 @@ overscroll-behavior: contain;
     font-size: 0.62rem;
   }
 }
+/* CORRECCIÓN DEFINITIVA DEL MENÚ MÓVIL */
+@media (max-width: 860px) {
+  .nav {
+    position: fixed !important;
+    inset: 0 0 0 auto !important;
+
+    width: min(290px, 82vw) !important;
+    height: 100dvh !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+
+    padding: 80px 22px 30px !important;
+    gap: 12px !important;
+
+    background: rgba(10, 10, 12, 0.98) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-left: 1px solid var(--line2);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45);
+
+    z-index: 110 !important;
+
+    transform: translateX(105%) !important;
+    transition: transform 0.4s var(--ease) !important;
+  }
+
+  .nav.open {
+    transform: translateX(0) !important;
+  }
+}
