@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel del barbero | CJ MEN STUDIO</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="img/logo-sm.webp" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body {
+        padding: 24px clamp(16px, 4vw, 48px) 80px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+      }
+      .top h1 {
+        font-size: 34px;
+      }
+      .top .brand {
+        font-size: 26px;
+      }
+      .banner {
+        padding: 12px 16px;
+        border-radius: 14px;
+        border: 1px dashed var(--line2);
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 22px;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .kpi {
+        padding: 20px;
+        border-radius: var(--r);
+        border: 1px solid var(--line);
+        background: linear-gradient(160deg, var(--panel), var(--bg2));
+      }
+      .kpi span {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .kpi strong {
+        display: block;
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        align-items: center;
+      }
+      .bar input {
+        flex: 1;
+        min-width: 200px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: var(--bg);
+        border: 1px solid var(--line2);
+        color: #fff;
+        font: inherit;
+      }
+      .bar input:focus {
+        outline: 0;
+        border-color: var(--violet);
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+      }
+      .chips button {
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line2);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--silver);
+      }
+      .chips button.on {
+        background: var(--violet);
+        border-color: var(--violet);
+        color: #fff;
+      }
+.date-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 22px;
+}
+
+.date-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.date-filters input {
+  padding: 10px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--silver);
+  font-family: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+}
+
+.date-filters input:focus {
+  outline: none;
+  border-color: var(--violet);
+}
+
+.date-filters button {
+  padding: 10px 15px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.date-filters button:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+}
+
+      .list {
+        display: grid;
+        gap: 10px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 110px 1.2fr 1.4fr 110px auto;
+        gap: 14px;
+        align-items: center;
+        padding: 16px 20px;
+        border-radius: var(--r);
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .row time {
+        font-weight: 800;
+      }
+      .row time small {
+        display: block;
+        font-weight: 500;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .row .who small,
+      .row .svc-t small {
+        display: block;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .st {
+        text-transform: capitalize;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 5px 12px;
+        border-radius: 999px;
+        text-align: center;
+        border: 1px solid var(--line2);
+      }
+      .st.pendiente {
+        color: #ffd37a;
+        border-color: rgba(255, 211, 122, 0.4);
+      }
+      .st.confirmada {
+        color: #8cf0b8;
+        border-color: rgba(61, 220, 132, 0.5);
+      }
+      .st.completada {
+        color: var(--silver);
+      }
+      .st.cancelada {
+        color: #ff9aa5;
+        border-color: rgba(239, 91, 107, 0.4);
+      }
+      .acts {
+        display: flex;
+        gap: 6px;
+      }
+      .acts button {
+        text-transform: capitalize;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line2);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .acts button:hover {
+        border-color: var(--violet);
+        background: var(--violet-soft);
+      }
+      .empty {
+        text-align: center;
+        padding: 60px 20px;
+        border: 1px dashed var(--line2);
+        border-radius: var(--r-lg);
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .acts {
+          grid-column: 1/-1;
+        }
+      }
+      /* INICIO DE SESIÓN */
+.login-box {
+  max-width: 420px;
+  margin: 90px auto;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--panel), var(--bg2));
+}
+
+.login-box h2 {
+  font-family: "UnifrakturCook", cursive;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.login-box input {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  color: #fff;
+  font: inherit;
+}
+
+.login-box button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.login-message {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #ff9aa5;
+}
+
+body:not(.authenticated) > .top,
+body:not(.authenticated) > h1,
+body:not(.authenticated) > .banner,
+body:not(.authenticated) > .kpis,
+body:not(.authenticated) > .bar,
+body:not(.authenticated) > .list {
+  display: none;
+}
+
+body.authenticated #loginBox {
+  display: none;
+}
+    </style>
+  </head>
+  <body>
+    <div class="login-box" id="loginBox">
+  <h2>Acceso privado</h2>
+  <p>Inicia sesión para administrar las citas de CJ MEN STUDIO.</p>
+
+  <form id="loginForm">
+    <input
+      type="email"
+      id="loginEmail"
+      placeholder="Correo electrónico"
+      required
+    />
+
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Contraseña"
+      required
+    />
+
+    <button type="submit" class="btn btn-primary">
+      Iniciar sesión
+    </button>
+
+    <div class="login-message" id="loginMessage"></div>
+  </form>
+</div>
+    <div class="top">
+      <a class="brand" href="index.html"
+        ><img src="img/logo-sm.webp" width="44" height="44" alt="" /><span
+          class="gothic"
+          >CJ Men Studio</span
+        ></a
+      >
+    <button class="btn btn-ghost btn-sm" id="seed">
+  Cargar datos de ejemplo
+</button>
+
+<button class="btn btn-ghost btn-sm" id="logout">
+  Cerrar sesión
+</button>
+
+<a class="btn btn-ghost btn-sm" href="index.html">
+  ← Volver al sitio
+</a>
+    </div>
+    <h1 class="gothic">Panel del barbero</h1>
+    <p class="banner">
+      Maqueta frontend: muestra las solicitudes hechas desde el sitio en este
+      navegador (localStorage). La autenticación y la base de datos (Supabase)
+      se conectan en la siguiente etapa.
+    </p>
+
+    <div class="kpis">
+      <div class="kpi"><span>Hoy</span><strong id="kToday">0</strong></div>
+      <div class="kpi">
+        <span>Pendientes</span><strong id="kPend">0</strong>
+      </div>
+      <div class="kpi">
+        <span>Confirmadas</span><strong id="kConf">0</strong>
+      </div>
+      <div class="kpi">
+        <span>Ingreso confirmado</span><strong id="kMoney">$0</strong>
+      </div>
+    </div>
+
+    <div class="bar">
+      <input
+        id="q"
+        type="search"
+        placeholder="Buscar por nombre, teléfono o servicio…"
+        aria-label="Buscar"
+      />
+     
+<div class="chips" id="chips">
+  <button class="on" data-f="todas">Todas</button>
+  <button data-f="pendiente">Pendientes</button>
+  <button data-f="confirmada">Confirmadas</button>
+  <button data-f="completada">Completadas</button>
+  <button data-f="cancelada">Canceladas</button>
+</div>
+<div class="date-filters">
+  <label>
+    Desde
+    <input type="date" id="dateFrom">
+  </label>
+
+  <label>
+    Hasta
+    <input type="date" id="dateTo">
+  </label>
+
+  <button type="button" id="clearDates">Limpiar fechas</button>
+</div>
+    </div>
+    <div class="list" id="list"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+    <script>
+      const KEY = "cj_bookings",
+        $ = (s) => document.querySelector(s),
+        pad = (n) => String(n).padStart(2, "0");
+      const load = () => {
+          try {
+            return JSON.parse(localStorage.getItem(KEY)) || [];
+          } catch {
+            return [];
+          }
+        },
+        save = (a) => {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(a));
+          } catch {}
+        };
+        // =====================================
+// CONSULTAR RESERVAS EN SUPABASE
+// =====================================
+
+let bookings = [];
+
+async function loadBookings() {
+  const { data, error } = await CJ_SUPABASE
+    .from("bookings")
+    .select("*")
+    .order("date", { ascending: true })
+    .order("time", { ascending: true });
+
+  if (error) {
+    console.error("Error al cargar las reservas:", error);
+    alert("No se pudieron cargar las reservas.");
+    return;
+  }
+
+  bookings = data || [];
+  render();
+
+  // Escuchar cambios en tiempo real desde Supabase
+}
+
+// =====================================
+// SINCRONIZACIÓN EN TIEMPO REAL
+// =====================================
+
+let bookingsChannel = null;
+
+function subscribeBookings() {
+  if (bookingsChannel) return;
+
+  bookingsChannel = CJ_SUPABASE
+    .channel("admin-bookings")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "bookings",
+      },
+      () => {
+        loadBookings();
+      }
+    )
+    .subscribe();
+}
+      const iso = (d) =>
+        `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const D = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+        M = [
+          "ene",
+          "feb",
+          "mar",
+          "abr",
+          "may",
+          "jun",
+          "jul",
+          "ago",
+          "sep",
+          "oct",
+          "nov",
+          "dic",
+        ];
+      let f = "todas";
+      function render() {
+        const all = bookings,
+          q = $("#q").value.toLowerCase(),
+          today = iso(new Date());
+        $("#kToday").textContent = all.filter(
+          (b) => b.date === today && b.status !== "cancelada",
+        ).length;
+        $("#kPend").textContent = all.filter(
+          (b) => b.status === "pendiente",
+        ).length;
+        $("#kConf").textContent = all.filter(
+          (b) => b.status === "confirmada",
+        ).length;
+        $("#kMoney").textContent =
+          "$" +
+          all
+            .filter(
+              (b) => b.status === "confirmada" || b.status === "completada",
+            )
+            .reduce((s, b) => s + (b.amount || 0), 0);
+        const dateFrom = $("#dateFrom").value;
+const dateTo = $("#dateTo").value;
+
+const rows = all
+  .filter(
+    (b) =>
+      (f === "todas" || b.status === f) &&
+      (b.name + b.phone + b.service).toLowerCase().includes(q) &&
+      (!dateFrom || b.date >= dateFrom) &&
+      (!dateTo || b.date <= dateTo),
+  )
+          .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+        $("#list").innerHTML = rows.length
+          ? rows
+              .map((b) => {
+                const [y, m, d] = b.date.split("-").map(Number),
+                  dt = new Date(y, m - 1, d);
+                return `<div class="row"><time>${b.time}<small>${D[dt.getDay()]} ${d} ${M[m - 1]}</small></time>
+        <div class="who"><b>${b.name}</b><small>${b.phone}</small></div>
+        <div class="svc-t"><b>${b.service}</b><small>${b.price}${b.notes ? " · " + b.notes : ""}</small></div>
+        <span class="st ${b.status}">${b.status}</span>
+        
+     <div class="acts">
+  ${
+    b.status === "pendiente"
+      ? `<button data-a="confirmada" data-id="${b.id}">Confirmar</button>
+         <button data-a="cancelada" data-id="${b.id}">Cancelar</button>`
+      : ""
+  }
+  ${
+    b.status === "confirmada"
+      ? `<button data-a="completada" data-id="${b.id}">Completar</button>
+         <button data-a="cancelada" data-id="${b.id}">Cancelar</button>`
+      : ""
+  }
+  <button data-a="eliminar" data-id="${b.id}">Eliminar</button>
+</div>`;
+              })
+              .join("")
+          : `<div class="empty">Aún no hay citas${f !== "todas" ? " con este filtro" : ""}. Haz una reserva desde el sitio o carga datos de ejemplo.</div>`;
+      }
+  $("#list").onclick = async (e) => {
+  const b = e.target.closest("button[data-a]");
+  if (!b) return;
+
+  const id = b.dataset.id;
+  const newStatus = b.dataset.a;
+
+const booking = bookings.find((x) => x.id === id);
+
+if (booking?.status === "completada") {
+  alert("Esta cita ya está completada y no puede modificarse.");
+  return;
+}
+
+  // Eliminar reservación
+if (newStatus === "eliminar") {
+  const confirmar = confirm(
+    "¿Estás seguro de que deseas eliminar esta cita? Esta acción no se puede deshacer."
+  );
+
+  if (!confirmar) return;
+
+  if (newStatus === "cancelada") {
+  const confirmar = confirm(
+    "¿Seguro que deseas cancelar esta cita?"
+  );
+
+  if (!confirmar) return;
+}
+  const { error } = await CJ_SUPABASE
+    .from("bookings")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    console.error("Error al eliminar la cita:", error);
+    alert("No se pudo eliminar la cita.");
+    return;
+  }
+
+  bookings = bookings.filter((x) => x.id !== id);
+
+  render();
+  return;
+}
+
+  const { error } = await CJ_SUPABASE
+    .from("bookings")
+    .update({ status: newStatus })
+    .eq("id", id);
+
+  if (error) {
+    console.error("Error al actualizar la cita:", error);
+    alert("No se pudo actualizar el estado de la cita.");
+    return;
+  }
+
+
+  render();
+};
+      $("#chips").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        f = b.dataset.f;
+        [...$("#chips").children].forEach((x) =>
+          x.classList.toggle("on", x === b),
+        );
+        render();
+      };
+      // Filtros por fecha
+$("#dateFrom").addEventListener("change", render);
+$("#dateTo").addEventListener("change", render);
+
+// Limpiar filtros de fecha
+$("#clearDates").addEventListener("click", () => {
+  $("#dateFrom").value = "";
+  $("#dateTo").value = "";
+  render();
+});
+      $("#q").oninput = render;
+      $("#seed").onclick = () => {
+        const t = new Date(),
+          s = (n, h, name, svc, p, am, st) => {
+            const d = new Date(t);
+            d.setDate(t.getDate() + n);
+            return {
+              id: "DEMO" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+              service: svc,
+              price: "$" + am + " MXN",
+              amount: am,
+              min: 60,
+              date: iso(d),
+              time: pad(h) + ":00",
+              name,
+              phone: "555 000 0000",
+              notes: "",
+              status: st,
+            };
+          };
+        save([
+          ...load(),
+          s(0, 13, "Cliente demo", "Algo Clean", 150, "pendiente"),
+          s(1, 9, "Cliente demo", "Algo Bien Clean", 250, "confirmada"),
+          s(2, 12, "Cliente demo", "Corte de cabello", 100, "pendiente"),
+        ]);
+        render();
+      };
+            // =====================================
+      // AUTENTICACIÓN CJ MEN STUDIO
+      // =====================================
+
+      const loginForm = $("#loginForm");
+      // CERRAR SESIÓN
+$("#logout").addEventListener("click", async () => {
+  const { error } = await CJ_SUPABASE.auth.signOut();
+
+  if (error) {
+    alert("No se pudo cerrar la sesión.");
+    return;
+  }
+
+  bookings = [];
+  document.body.classList.remove("authenticated");
+  loginMessage.textContent = "";
+});
+      const loginMessage = $("#loginMessage");
+
+async function verifyAdmin(session) {
+  if (!session) {
+    document.body.classList.remove("authenticated");
+    return;
+  }
+
+  const { data, error } = await CJ_SUPABASE.rpc("is_barber");
+
+  if (error || data !== true) {
+    await CJ_SUPABASE.auth.signOut();
+    document.body.classList.remove("authenticated");
+
+    loginMessage.textContent =
+      "Esta cuenta no tiene autorización para acceder.";
+
+    return;
+  }
+
+  document.body.classList.add("authenticated");
+await loadBookings();
+subscribeBookings();
+}
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = $("#loginEmail").value.trim();
+        const password = $("#loginPassword").value;
+
+        loginMessage.textContent = "Verificando acceso...";
+
+        const { data, error } =
+          await CJ_SUPABASE.auth.signInWithPassword({
+            email,
+            password,
+          });
+
+        if (error) {
+          loginMessage.textContent =
+            "Correo o contraseña incorrectos.";
+          return;
+        }
+
+        await verifyAdmin(data.session);
+      });
+
+      // Comprobar si ya existe una sesión
+      async function checkSession() {
+        const { data, error } = await CJ_SUPABASE.auth.getSession();
+
+        if (error) {
+          loginMessage.textContent = "No se pudo comprobar la sesión.";
+          return;
+        }
+
+        await verifyAdmin(data.session);
+      }
+
+      checkSession();
+    </script>
+  </body>
+</html>
