@@ -3368,47 +3368,59 @@ ol {
    RESPONSIVE
 ========================================== */
 
+/* SERVICIOS - ADAPTACIÓN MÓVIL */
 @media (max-width: 850px) {
+
   .servicios-hero {
-    padding-top: 130px;
-    min-height: auto;
+    padding-top: 55px;
+    min-height: 100svh;
   }
 
   .servicios-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 8px;
+    align-items: center;
   }
 
   .servicios-hero-texto {
-    text-align: center;
+    text-align: left;
+    min-width: 0;
   }
 
   .servicios-linea {
-    margin-inline: auto;
+    margin-left: 0;
   }
 
   .servicios-descripcion {
-    margin-inline: auto;
+    margin-left: 0;
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.5;
   }
 
   .servicios-hero-botones,
   .servicios-hero-tags {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 7px;
+    flex-wrap: wrap;
   }
 
   .servicios-hero-imagen {
-    max-width: 410px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .servicios-hero-pie {
     position: relative;
     left: auto;
     transform: none;
-    margin: 35px auto 0;
+    margin: 20px auto 0;
   }
 
   .servicios-titulo {
-    font-size: clamp(65px, 12vw, 95px);
+    font-size: clamp(30px, 8vw, 48px);
+    line-height: 1.05;
   }
 }
 
