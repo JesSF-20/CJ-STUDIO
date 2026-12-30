@@ -1,6 +1,6 @@
-/* ===== CJ MEN STUDIO — style.css =====
-   Paleta: #080808 #202020 #C0C0C0 #F5F5F5 · violeta #762BCE solo como acento
-   Tipografía gótica solo en títulos. */
+/* ===== CJ MEN STUDIO — style.css ===== */
+
+/* 1. VARIABLES Y CONFIGURACIÓN GLOBAL */
 :root {
   --bg: #080808;
   --bg2: #0e0e10;
@@ -22,6 +22,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* 2. RESET Y ESTILOS GENERALES */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -89,6 +90,7 @@ ol {
   width: min(820px, 100% - 40px);
 }
 
+/* 3. TIPOGRAFÍA */
 .gothic {
   font-family: var(--gothic);
   font-weight: 700;
@@ -121,6 +123,7 @@ ol {
   color: #fff;
 }
 
+/* ELEMENTOS COMUNES */
 .progress {
   position: fixed;
   top: 0;
@@ -131,7 +134,7 @@ ol {
   z-index: 120;
 }
 
-/* ---------- Buttons ---------- */
+/* 6. BOTONES Y ELEMENTOS COMUNES */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -303,7 +306,7 @@ ol {
   pointer-events: none;
 }
 
-/* ---------- Header ---------- */
+/* 4. HEADER Y NAVEGACIÓN */
 .header {
   position: fixed;
   top: 0;
@@ -411,7 +414,7 @@ ol {
   transform: rotate(-45deg);
 }
 
-/* ---------- Hero ---------- */
+/* 5. HERO / PORTADA */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -757,7 +760,7 @@ ol {
   color: var(--muted);
 }
 
-/* ---------- Sections ---------- */
+/* ELEMENTOS COMUNES DE SECCIÓN */
 .section {
   padding: clamp(70px, 10vw, 80px) 0;
 }
@@ -815,7 +818,7 @@ ol {
   color: #ddd;
 }
 
-/* Cards with spotlight */
+/* 7. SERVICIOS */
 .card,
 .svc,
 .pack,
@@ -1135,7 +1138,7 @@ ol {
   cursor: pointer;
 }
 
-/* RESPONSIVE */
+/* 16. RESPONSIVE — BLOQUE CONSERVADO EN SU POSICIÓN ORIGINAL */
 @media (max-width: 1000px) {
   .servicios-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1251,7 +1254,7 @@ ol {
   align-items: center;
 }
 
-/* Packs - BOLETO VIP */
+/* 8. PAQUETES */
 #packsd {
   background:
     radial-gradient(
@@ -1501,7 +1504,7 @@ ol {
     font-size: 12px;
   }
 }
-/* Split / steps */
+/* 9. EXPERIENCIA */
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1585,7 +1588,7 @@ ol {
   color: var(--muted);
 }
 
-/* Bento gallery */
+/* 10. GALERÍA */
 .bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1693,7 +1696,7 @@ ol {
   transition: 0.25s;
 }
 
-/* ---------- Booking ---------- */
+/* 11. RESERVACIONES */
 .booking {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -2158,7 +2161,7 @@ ol {
   border-color: rgba(239, 91, 107, 0.4);
   color: #ff9aa5;
 }
-/* Hours  */
+/* 13. HORARIOS Y REGLAS */
 
 .hours ul {
   display: flex;
@@ -2237,13 +2240,13 @@ ol {
   color: var(--muted);
 }
 
-.map-wrap{
+.map-wrap {
   position: relative;
   width: 100%;
   max-width: 420px;
   margin: 0 auto;
 }
-.map-placeholder{
+.map-placeholder {
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -2253,7 +2256,7 @@ ol {
   /* Esta es la forma de la foto, toda curva, sin lados rectos */
   border-radius: 58% 42% 55% 45% / 52% 55% 45% 48%;
 }
-.map-placeholder iframe{
+.map-placeholder iframe {
   width: 140%;
   height: 140%;
   border: 0;
@@ -2263,7 +2266,7 @@ ol {
   margin-left: -20%;
   margin-top: -20%;
 }
-.map-link{
+.map-link {
   position: absolute;
   right: 18px;
   bottom: 24px;
@@ -2350,7 +2353,7 @@ ol {
   font-size: 15px;
 }
 
-/* CTA final + footer */
+/* 14. FOOTER */
 .cta-final {
   position: relative;
   text-align: center;
@@ -2642,7 +2645,7 @@ ol {
   translate: -50% 0;
 }
 
-/* Reveal */
+/* 15. ANIMACIONES */
 .js .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -2685,7 +2688,7 @@ ol {
   --d: 0.35s;
 }
 
-/* ---------- Responsive ---------- */
+/* 16. RESPONSIVE — BLOQUE CONSERVADO EN SU POSICIÓN ORIGINAL */
 @media (max-width: 1020px) {
   .grid-services {
     grid-template-columns: repeat(2, 1fr);
@@ -2722,37 +2725,37 @@ ol {
     display: block;
   }
 
-.nav {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(300px, 82vw);
-  height: 100dvh;
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(300px, 82vw);
+    height: 100dvh;
 
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
 
-  padding: 85px 24px 30px;
-  box-sizing: border-box;
+    padding: 85px 24px 30px;
+    box-sizing: border-box;
 
-  background: #0a0a0c;
-  border-left: 1px solid var(--line2);
+    background: #0a0a0c;
+    border-left: 1px solid var(--line2);
 
-  z-index: 110;
+    z-index: 110;
 
-  translate: none;
-  transform: translateX(105%);
-  transition: transform 0.4s var(--ease);
-}
+    translate: none;
+    transform: translateX(105%);
+    transition: transform 0.4s var(--ease);
+  }
 
-.nav.open {
-  translate: none;
-  transform: translateX(0);
-}
+  .nav.open {
+    translate: none;
+    transform: translateX(0);
+  }
 
   .nav a:not(.btn) {
     font-size: 18px;
@@ -2766,40 +2769,40 @@ ol {
   }
 
   .hero {
-  padding-top: 105px;
-  padding-bottom: 45px;
-  text-align: center;
-}
+    padding-top: 105px;
+    padding-bottom: 45px;
+    text-align: center;
+  }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 12px;
-  align-items: center;
-}
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 12px;
+    align-items: center;
+  }
 
-.hero-art {
-  order: 0;
-  width: 100%;
-  max-width: 260px;
-  aspect-ratio: 1;
-  margin: 0 auto;
-}
+  .hero-art {
+    order: 0;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
 
-.hero-logo {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-  animation: none;
-}
+  .hero-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    animation: none;
+  }
 
-.hero-bg {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
+  .hero-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
 
   .lead {
     margin-inline: auto;
@@ -3364,13 +3367,10 @@ ol {
   border: 1px solid rgba(118, 43, 206, 0.3);
 }
 
-/* ==========================================
-   RESPONSIVE
-========================================== */
+/* 16. RESPONSIVE — BLOQUE CONSERVADO EN SU POSICIÓN ORIGINAL */
 
 /* SERVICIOS - ADAPTACIÓN MÓVIL */
 @media (max-width: 850px) {
-
   .servicios-hero {
     padding-top: 55px;
     min-height: 100svh;
@@ -3712,7 +3712,6 @@ ol {
 ================================= */
 
 @media (max-width: 860px) {
-
   .hero {
     min-height: 100svh;
     padding: 105px 0 100px;
@@ -3720,19 +3719,19 @@ ol {
     align-items: center;
   }
 
- .hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: 8px;
-}
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 8px;
+  }
 
- .hero-art {
-  display: block;
-  width: 100%;
-  max-width: 260px;
-  margin: 0 auto;
-}
+  .hero-art {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+  }
 
   /* Ajustar fondo */
   .hero-bg {
@@ -3778,7 +3777,6 @@ ol {
 }
 
 @media (max-width: 480px) {
-
   .header {
     padding: 12px 16px;
   }
